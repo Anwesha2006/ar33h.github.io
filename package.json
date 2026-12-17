@@ -1,28 +1,30 @@
 {
-  "name": "ar33h.github.io",
-  "version": "0.0.0",
-  "description": "Software Engineering Intern at Cerence Inc.",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/ar33h/ar33h.github.io"
-  },
-  "homepage": "https://github.com/ar33h/ar33h.github.io",
-  "main": "gulpfile.js",
+  "name": "anwesha-portfolio",
+  "private": true,
+  "version": "1.0.0",
   "scripts": {
-    "start": "gulp serve --watch",
-    "build": "gulp build"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint app next.config.ts",
+    "typecheck": "tsc --noEmit"
   },
-  "author": "Arshdeep Singh",
-  "license": "ISC",
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "geist": "^1.5.1",
+    "lucide-react": "^0.577.0",
+    "@fontsource/windsong": "^5.3.1"
+  },
   "devDependencies": {
-    "@nuscout/eslint-config": "^0.2.1",
-    "browser-sync": "^2.26.7",
-    "gulp": "^4.0.0",
-    "gulp-autoprefixer": "^7.0.0",
-    "gulp-clean-css": "^4.3.0",
-    "gulp-eslint": "^6.0.0",
-    "gulp-imagemin": "6.0.0",
-    "gulp-sass": "^4.1.0",
-    "gulp-uglify": "3.0.2"
+    "@tailwindcss/postcss": "^4.2.0",
+    "tailwindcss": "^4.2.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.3",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "16.5.3"
   }
 }
