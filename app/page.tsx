@@ -8,7 +8,7 @@ import Projects from "./projects";
 function Panel({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} tabIndex={-1} aria-labelledby={id + "-title"} className="panel">
-      <div className="flex h-[35px] items-end gap-2 border-b border-neutral-200 bg-[#f7f7f7] px-3 pb-2" aria-hidden="true">
+      <div className="flex h-[35px] items-end gap-2 border-b border-neutral-200 px-3 pb-2" aria-hidden="true">
         <i className="size-3 rounded-full bg-[#ef4444]" />
         <i className="size-3 rounded-full bg-[#facc15]" />
         <i className="size-3 rounded-full bg-[#22c55e]" />

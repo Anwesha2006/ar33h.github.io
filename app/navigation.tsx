@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ThemeToggle from "./theme-toggle";
 import { ArrowUp, Award, CodeXml, FileText, FolderGit2, Github, Globe, Laptop, Linkedin, Mail, Search, Send, UserRound } from "lucide-react";
 import { awards, email, github, linkedin, medium, projects, skills } from "./data";
 
@@ -122,11 +123,11 @@ function MediumIcon({ size }: { size: number }) {
 }
 
 const links = [
-  { name: "LinkedIn", href: linkedin, icon: Linkedin, color: "#2563eb" },
-  { name: "Résumé", href: "/resume", icon: FileText, color: "#db2777" },
-  { name: "GitHub", href: github, icon: Github, color: "#1f2937" },
-  { name: "Email", href: "mailto:" + email, icon: Mail, color: "#ef4444" },
-  { name: "Medium", href: medium, icon: MediumIcon, color: "#171717" },
+  { name: "LinkedIn", href: linkedin, icon: Linkedin, color: "var(--linkedin)" },
+  { name: "Résumé", href: "/resume", icon: FileText, color: "var(--resume)" },
+  { name: "GitHub", href: github, icon: Github, color: "var(--color-gray-900)" },
+  { name: "Email", href: "mailto:" + email, icon: Mail, color: "var(--mail)" },
+  { name: "Medium", href: medium, icon: MediumIcon, color: "var(--color-gray-900)" },
 ];
 
 export function Dock() {
@@ -148,6 +149,7 @@ export function Dock() {
             <span>{name}</span>
           </Link>
         ))}
+        <ThemeToggle />
       </nav>
       {showTop && <a href="#top" className="back" aria-label="Back to top"><ArrowUp size={20} /></a>}
     </>

@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { awards, email, github, linkedin, projects, skills } from "../data";
 import PrintButton from "./print";
+import ThemeToggle from "../theme-toggle";
 
 export const metadata = { title: "Résumé · Anwesha Baidya" };
 
 export default function Resume() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-12 text-sm leading-relaxed text-gray-700 print:p-0 print:text-[10pt] print:leading-snug [&_h2]:mt-6 [&_h2]:mb-2 [&_h2]:border-b [&_h2]:border-gray-200 [&_h2]:pb-1 [&_h2]:font-semibold [&_h2]:text-black">
-      <nav className="mb-10 flex justify-between text-blue-700 print:hidden">
+      <nav className="mb-10 flex items-center justify-between text-blue-700 print:hidden">
         <Link href="/">← Portfolio</Link>
+        <ThemeToggle />
         <PrintButton />
       </nav>
       <h1 className="text-2xl font-semibold text-gray-900">Anwesha Baidya</h1>
