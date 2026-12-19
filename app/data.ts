@@ -5,6 +5,7 @@ import sih from "../public/achievements/sih.jpg";
 import ideon from "../public/achievements/ieee-ideon.jpg";
 
 export const github = "https://github.com/Anwesha2006";
+export const discordId = "1387476815802798155";
 export const linkedin = "https://www.linkedin.com/in/anwesha-baidya-b6a563348/";
 export const email = "Anwesha.birati@gmail.com";
 export const medium = "https://medium.com/@anwesha.birati";

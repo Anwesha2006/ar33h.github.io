@@ -9,6 +9,7 @@
   --surface: #fff;
   --frame: #f7f7f7;
   --linkedin: #2563eb;
+  --discord: #5865f2;
   --resume: #db2777;
   --mail: #ef4444;
   --focus: #2563eb;
@@ -35,7 +36,7 @@ button:disabled { cursor: default; }
 .dock .theme-toggle::before {
   content: "";
   position: absolute;
-  left: -8px;
+  left: calc(var(--dock-gap) / -2);
   height: 20px;
   border-left: 1px solid var(--color-neutral-200);
 }
@@ -231,7 +232,16 @@ button:disabled { cursor: default; }
   border-radius: 100px;
   box-shadow: 0 1px 2px #0000000d;
 }
-.dock { bottom: 28px; left: 50%; translate: -50%; width: min(100%, 448px); height: 58px; gap: 16px; }
+.dock {
+  /* Leave room for seven 40px controls and 10px on each side. */
+  --dock-gap: clamp(3px, (100vw - 300px) / 6, 16px);
+  bottom: 28px;
+  left: 50%;
+  translate: -50%;
+  width: min(100%, 448px);
+  height: 58px;
+  gap: var(--dock-gap);
+}
 .dock a { display: grid; place-items: center; width: 40px; height: 44px; position: relative; border-radius: 20px; }
 .dock a svg { transition: transform .2s, filter .2s; }
 .dock a:is([aria-label="GitHub"],[aria-label="LinkedIn"]) svg { fill: currentColor; }
@@ -245,55 +255,43 @@ button:disabled { cursor: default; }
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --page: #0b0d16;
-    --surface: #131725;
-    --frame: #1b2032;
+    --page: #000;
+    --surface: var(--page);
+    --frame: #0a0a0a;
     --color-slate-50: var(--frame);
-    --color-neutral-200: #363d58;
-    --color-gray-100: #262c40;
-    --color-gray-200: #30374f;
-    --color-gray-400: #a0a9c3;
-    --color-gray-500: #a8b1cb;
-    --color-gray-600: #c4cce1;
-    --color-gray-700: #d5daf0;
-    --color-gray-900: #f2f4ff;
+    --color-neutral-200: #262626;
+    --color-gray-100: #171717;
+    --color-gray-200: #222;
+    --color-gray-400: #a3a3a3;
+    --color-gray-500: #b3b3b3;
+    --color-gray-600: #ccc;
+    --color-gray-700: #e5e5e5;
+    --color-gray-900: #fff;
     --color-blue-700: #a8c2ff;
     --color-blue-800: #b3caff;
     --color-black: var(--color-gray-900);
     --linkedin: #79adff;
+    --discord: #919aff;
     --resume: #ffa3d3;
     --mail: #ff8686;
     --focus: #afbcff;
     --photo-opacity: .34;
-    --halo: 0 0 24px #768cff1c, 0 0 64px #9376ff0d;
 
     & .theme-toggle .to-dark { display: none; }
     & .theme-toggle .to-light { display: block; color: #ffdc8c; }
     & .theme-toggle svg { filter: drop-shadow(0 0 6px #ffbd5499); }
-    & .landing h1 {
-      color: #f2f1ff;
-      text-shadow: 0 0 5px #c4caff88, 0 0 16px #9b96ff80, 0 0 35px #7384ff55;
-    }
-    & .landing nav > div, & .landing input {
-      background: var(--surface);
-      box-shadow: var(--halo);
-    }
+    & .landing h1 { color: var(--color-gray-900); }
+    & .landing nav > div, & .landing input { background: var(--surface); }
     & .landing input:focus { outline-color: var(--focus); }
-    & .panel, & .back { box-shadow: var(--halo); }
-    & .dock { border-color: #49537f; box-shadow: var(--halo), 0 0 15px #7184ff21; }
-    & .dock a svg { filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 65%, transparent)); }
+    & .dock { border-color: #333; }
     & .dock a:is(:hover,:focus-visible) svg { filter: drop-shadow(0 0 7px currentColor); }
-    & #sections svg { filter: brightness(1.35) drop-shadow(0 0 4px color-mix(in srgb, currentColor 70%, transparent)); }
-    & .panel i { box-shadow: 0 0 9px #b7bcff40; }
-    & .squiggle { color: #b7bcff; filter: drop-shadow(0 0 4px #a6a2ff); }
+    & #sections svg { filter: brightness(1.35); }
     & .experience-row:is(:hover,:focus-visible), & .award:is(:hover,:focus-within,[open]) {
-      border-color: #707fc2;
-      box-shadow: 0 0 16px #8699ff26;
+      border-color: #666;
     }
     & .experience-row:is(:hover,:focus-visible) h3 { color: #ffb584; }
     & .drawing { filter: brightness(1.4); }
     & .wordmark text { fill: var(--color-gray-900); }
-    & .wordmark[data-position="0"] svg { filter: drop-shadow(0 0 7px #91aaff4d); }
     & .wordmark:not([data-position="0"]):not(:hover,:focus-visible) { opacity: .5; }
   }
 }
@@ -322,7 +320,6 @@ button:disabled { cursor: default; }
 }
 @media (max-width: 374px) {
   .rail .wordmark:not([data-position="0"]) { visibility: hidden; }
-  .dock { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

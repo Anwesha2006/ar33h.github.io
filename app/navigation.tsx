@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "./theme-toggle";
 import { ArrowUp, Award, CodeXml, FileText, FolderGit2, Github, Globe, Laptop, Linkedin, Mail, Search, Send, UserRound } from "lucide-react";
-import { awards, email, github, linkedin, medium, projects, skills } from "./data";
+import { awards, discordId, email, github, linkedin, medium, projects, skills } from "./data";
 
 const menu = [
   { id: "about", label: "About Me", hint: "hi, I’m Anwesha", icon: UserRound, color: "#3b82f6", keywords: "Kolkata AI/ML Engineering" },
@@ -112,6 +112,14 @@ export function Directory() {
   );
 }
 
+function DiscordIcon({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path fillRule="evenodd" d="M20.3 4.5a19 19 0 0 0-4.8-1.5l-.6 1.3a17 17 0 0 0-5.8 0L8.5 3a19 19 0 0 0-4.8 1.5C1 8.5-.2 13 .2 17.5a19 19 0 0 0 5.9 3l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a14 14 0 0 0 12.2 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a19 19 0 0 0 5.9-3c.4-4.5-.8-9-3.5-13ZM8 14.9a2.1 2.4 0 1 1 0-4.8 2.1 2.4 0 1 1 0 4.8Zm8 0a2.1 2.4 0 1 1 0-4.8 2.1 2.4 0 1 1 0 4.8Z" />
+    </svg>
+  );
+}
+
 function MediumIcon({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -126,6 +134,7 @@ const links = [
   { name: "LinkedIn", href: linkedin, icon: Linkedin, color: "var(--linkedin)" },
   { name: "Résumé", href: "/resume", icon: FileText, color: "var(--resume)" },
   { name: "GitHub", href: github, icon: Github, color: "var(--color-gray-900)" },
+  { name: "Discord", href: `https://discord.com/users/${discordId}`, icon: DiscordIcon, color: "var(--discord)", tooltip: `Discord · ${discordId}` },
   { name: "Email", href: "mailto:" + email, icon: Mail, color: "var(--mail)" },
   { name: "Medium", href: medium, icon: MediumIcon, color: "var(--color-gray-900)" },
 ];
@@ -142,11 +151,11 @@ export function Dock() {
     <>
       <div className="dock-fade" />
       <nav className="dock" aria-label="Contact and profiles">
-        {links.map(({ name, href, icon: Icon, color }) => (
+        {links.map(({ name, href, icon: Icon, color, tooltip }) => (
           <Link key={name} href={href} aria-label={name} style={{ color }}
             target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer">
             <Icon size={24} strokeWidth={2.2} />
-            <span>{name}</span>
+            <span>{tooltip ?? name}</span>
           </Link>
         ))}
         <ThemeToggle />
